@@ -42,9 +42,11 @@ $ docker-compose up --build
 ## Instances in use
 
 Nominally, the idea is to have three separate instances of the app:
+
 - "development": used only by developers of the application, developer-mode enabled (which enables some UI on the frontend for manually poking the database), not behind PageSmith (therefore must not be available outside Sanger)
 - "testing": used for (sporadic) user testing, developer-mode disabled, accessible via a friendly URL, probably behind PageSmith
 - "production" (aka "live"): the actual production instance of the application, used (eventually) by real students with real data, developer-mode disabled, accessible at https://student-portal.sanger.ac.uk, behind PageSmith
+
 However, there’s currently no configuration for "production" – the live instance is just using the "testing" config.
 
 Currently, there are two separate FCE instances (on OpenStack Eta, in the "cogs" project), `cogs` and `cogs-dev`, hosting the testing/live and development environments respectively. The testing/live instance is accessible via PageSmith at https://student-portal.sanger.ac.uk, and the development instance via its floating IP. (Instances configured to be accessible via PageSmith expect to receive a PageSmith authentication cookie and so are not accessible via floating IP.)
