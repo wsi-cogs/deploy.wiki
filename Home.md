@@ -15,7 +15,7 @@ Currently, deployment is done with docker-compose; this repository (https://gith
   - For production: all development databases combined are currently under 200MiB, and the maximum size of each upload (one per student per rotation) is currently capped at 30MiB; assuming 15 students uploading in each rotation, this is under 1.5GiB per year
   - The database containing live data from one rotation (the largest thing in there is probably the project abstracts) is currently at 80MiB
 - Format the volume (`fdisk /dev/vdb`, `n`, accept the defaults, `w`, `mkfs.ext4 /dev/vdb1`)
-- Mount the volume at /cogs
+- Mount the volume at /cogs. `sudo mount /dev/vdb1 /cogs`
 - Make directories /cogs/config, /cogs/postgres, and /cogs/uploads, and make a directory called `dev` or `test` in /cogs/postgres and /cogs/uploads (depending on what kind of instance you are bringing up)
 - Copy the configuration file from elsewhere (e.g. the Zeta backup) or write a new one based on the example in wsi-cogs/backend, and put it in /cogs/config/dev.yaml or /cogs/config/test.yaml
 - Clone wsi-cogs/deploy into ~/
